@@ -19,11 +19,11 @@ const DeltaBadge: React.FC<{ delta: DeltaResult; suffix?: string; showPercent?: 
     return (
       <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400">
         <Activity className="w-3 h-3" />
-        <span className="text-[10px] font-bold">
+        <span className="text-xs sm:text-sm font-bold">
           Stable
           {showPercent && delta.deltaPercent !== 0 ? ` (${delta.deltaPercent}%)` : ''}
         </span>
-        {context && <span className="text-[9px] opacity-75">{context}</span>}
+        {context && <span className="text-[10px] sm:text-xs opacity-75">{context}</span>}
       </span>
     );
   }
@@ -36,11 +36,11 @@ const DeltaBadge: React.FC<{ delta: DeltaResult; suffix?: string; showPercent?: 
   return (
     <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded ${bgClass} ${colorClass}`}>
       <Icon className="w-3 h-3" />
-      <span className="text-[10px] font-bold">
+      <span className="text-xs sm:text-sm font-bold">
         {formattedPercent}
         {suffix}
       </span>
-      {context && <span className="text-[9px] opacity-75">{context}</span>}
+      {context && <span className="text-[10px] sm:text-xs opacity-75">{context}</span>}
     </span>
   );
 };
@@ -117,7 +117,7 @@ export const KPICard: React.FC<KPICardProps> = ({
           <div className={`p-1.5 rounded-lg bg-black/50 ${iconColor} flex-shrink-0`}>
             <Icon className="w-4 h-4" />
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 truncate">{title}</span>
+          <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 truncate">{title}</span>
         </div>
         {sparkline && sparkline.length > 1 && (
           <div className="flex-shrink-0">
@@ -128,7 +128,7 @@ export const KPICard: React.FC<KPICardProps> = ({
 
       <div className="flex items-baseline gap-2 flex-wrap">
         {renderValue()}
-        {subtitle && <span className="text-[11px] text-slate-500">{subtitle}</span>}
+        {subtitle && <span className="text-xs sm:text-sm text-slate-500">{subtitle}</span>}
       </div>
 
       {(delta || badge) && (

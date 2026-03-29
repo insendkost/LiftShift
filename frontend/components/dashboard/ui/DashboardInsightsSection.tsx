@@ -46,6 +46,8 @@ export const DashboardInsightsSection: React.FC<DashboardInsightsSectionProps> =
       totalWorkouts={totalWorkouts}
       totalSets={totalSets}
       totalPRs={totalPrs}
+      dailyData={dailyData}
+      effectiveNow={effectiveNow}
       onAIAnalyze={onAIAnalyze}
     />
 

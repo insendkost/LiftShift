@@ -9,6 +9,19 @@ const FILES = [
 ];
 
 const MID_X = 330.26;
+const ATTR_READ_REGEX = {
+  x1: { brace: /x1=\{([+\-0-9.eE]+)\}/, quote: /x1="([+\-0-9.eE]+)"/ },
+  y1: { brace: /y1=\{([+\-0-9.eE]+)\}/, quote: /y1="([+\-0-9.eE]+)"/ },
+  x2: { brace: /x2=\{([+\-0-9.eE]+)\}/, quote: /x2="([+\-0-9.eE]+)"/ },
+  y2: { brace: /y2=\{([+\-0-9.eE]+)\}/, quote: /y2="([+\-0-9.eE]+)"/ },
+};
+
+const ATTR_WRITE_REGEX = {
+  x1: { brace: /x1=\{([+\-0-9.eE]+)\}/, quote: /x1="([+\-0-9.eE]+)"/ },
+  y1: { brace: /y1=\{([+\-0-9.eE]+)\}/, quote: /y1="([+\-0-9.eE]+)"/ },
+  x2: { brace: /x2=\{([+\-0-9.eE]+)\}/, quote: /x2="([+\-0-9.eE]+)"/ },
+  y2: { brace: /y2=\{([+\-0-9.eE]+)\}/, quote: /y2="([+\-0-9.eE]+)"/ },
+};
 
 const clamp01 = n => Math.max(0, Math.min(1, n));
 
@@ -110,10 +123,12 @@ const warpAllPathsInTsx = tsx => {
 const warpAllLinesInTsx = tsx => {
   // Warp <line x1/y1/x2/y2 ...> endpoints too (Part2 includes a few).
   return tsx.replace(/<line\b[^>]*>/g, tag => {
-    const readAttr = name => {
-      const brace = tag.match(new RegExp(`${name}=\\{([+\\-0-9.eE]+)\\}`));
+    const readAttr = (name) => {
+      const patterns = ATTR_READ_REGEX[name];
+      if (!patterns) return null;
+      const brace = tag.match(patterns.brace);
       if (brace) return { value: Number(brace[1]), kind: 'brace' };
-      const quote = tag.match(new RegExp(`${name}="([+\\-0-9.eE]+)"`));
+      const quote = tag.match(patterns.quote);
       if (quote) return { value: Number(quote[1]), kind: 'quote' };
       return null;
     };
@@ -129,9 +144,11 @@ const warpAllLinesInTsx = tsx => {
     const [wx2, wy2] = warpPoint(x2.value, y2.value);
 
     const writeAttr = (src, name, kind, value) => {
+      const patterns = ATTR_WRITE_REGEX[name];
+      if (!patterns) return src;
       const v = round2(value);
-      if (kind === 'brace') return src.replace(new RegExp(`${name}=\\{([+\\-0-9.eE]+)\\}`), `${name}={${v}}`);
-      return src.replace(new RegExp(`${name}="([+\\-0-9.eE]+)"`), `${name}="${v}"`);
+      if (kind === 'brace') return src.replace(patterns.brace, `${name}={${v}}`);
+      return src.replace(patterns.quote, `${name}="${v}"`);
     };
 
     let out = tag;

@@ -1,7 +1,7 @@
 import puppeteer, { type Browser, type Page } from 'puppeteer';
 
 const HEVY_LOGIN_URL = 'https://hevy.com/login';
-const RECAPTCHA_SITE_KEY = '6LfkQG0jAAAAANTrIkVXKPfSPHyJnt4hYPWqxh0R';
+const RECAPTCHA_SITE_KEY = process.env.RECAPTCHA_SITE_KEY?.trim() ?? '';
 const HEADLESS_BROWSER_TIMEOUT_MS = 120_000;
 const BROWSER_MAX_AGE_MS = 24 * 60 * 60 * 1000; // 24 hours for testing
 const BROWSER_MAX_USE_COUNT = 100;
@@ -271,6 +271,9 @@ const releasePage = async (page: Page): Promise<void> => {
 };
 
 const executeRecaptcha = async (p: Page): Promise<string> => {
+  if (!RECAPTCHA_SITE_KEY) {
+    throw new Error('RECAPTCHA_SITE_KEY is not configured');
+  }
   const token = await p.evaluate(async (siteKey: string) => {
     const enterprise = (window as any).grecaptcha?.enterprise;
     if (!enterprise) return '';

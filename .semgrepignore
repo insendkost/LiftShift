@@ -1,0 +1,4 @@
+# Canonical-link pages are static metadata files and trigger
+# html.security.audit.missing-integrity false positives.
+frontend/index.html
+frontend/public/**/index.html

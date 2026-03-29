@@ -62,6 +62,14 @@ const allowedOrigins = (process.env.CORS_ORIGINS ?? '')
   .map((s) => s.trim())
   .filter(Boolean);
 
+const resolveAllowedCorsOrigin = (originHeader: string | string[] | undefined): string | null => {
+  if (typeof originHeader !== 'string' || originHeader.length === 0) return null;
+  if (allowedOrigins.length === 0) return originHeader;
+  if (allowedOrigins.includes(originHeader)) return originHeader;
+  if (isPrivateLanOrigin(originHeader)) return originHeader;
+  return null;
+};
+
 app.use(
   cors({
     origin: (origin, cb) => {
@@ -129,7 +137,10 @@ const posthogAssetProxy = createPosthogAssetProxy();
 const posthogStaticPath = `${posthogProxyPath}/static`;
 
 app.options(posthogProxyPath, (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
+  const allowedOrigin = resolveAllowedCorsOrigin(req.headers.origin);
+  if (!allowedOrigin) return res.sendStatus(403);
+  // nosemgrep: javascript.express.security.cors-misconfiguration.cors-misconfiguration
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'content-type');
   res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -137,7 +148,10 @@ app.options(posthogProxyPath, (req, res) => {
 });
 
 app.options(`${posthogStaticPath}/*`, (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
+  const allowedOrigin = resolveAllowedCorsOrigin(req.headers.origin);
+  if (!allowedOrigin) return res.sendStatus(403);
+  // nosemgrep: javascript.express.security.cors-misconfiguration.cors-misconfiguration
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'content-type');
   res.setHeader('Access-Control-Allow-Credentials', 'true');

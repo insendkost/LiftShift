@@ -2,6 +2,7 @@ export enum Tab {
   DASHBOARD = 'dashboard',
   EXERCISES = 'exercises',
   HISTORY = 'history',
+  MEALS = 'meals',
   MUSCLE_ANALYSIS = 'muscle-analysis',
   FLEX = 'flex',
 }
@@ -11,6 +12,7 @@ export const getTabFromPathname = (pathname: string): Tab => {
   if (normalized === '/' || normalized === '/dashboard') return Tab.DASHBOARD;
   if (normalized === `/${Tab.EXERCISES}`) return Tab.EXERCISES;
   if (normalized === `/${Tab.HISTORY}`) return Tab.HISTORY;
+  if (normalized === `/${Tab.MEALS}`) return Tab.MEALS;
   if (normalized === `/${Tab.MUSCLE_ANALYSIS}`) return Tab.MUSCLE_ANALYSIS;
   if (normalized === `/${Tab.FLEX}`) return Tab.FLEX;
   return Tab.DASHBOARD;

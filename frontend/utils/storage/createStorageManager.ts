@@ -47,7 +47,7 @@ export function createStorageManager<T>({
       
       return defaultValue;
     } catch (error) {
-      console.error(`Failed to retrieve ${key} from local storage:`, error);
+      console.error('Failed to retrieve from local storage', { key, error });
       return defaultValue;
     }
   };
@@ -56,7 +56,7 @@ export function createStorageManager<T>({
     try {
       localStorage.setItem(key, serializer(value));
     } catch (error) {
-      console.error(`Failed to save ${key} to local storage:`, error);
+      console.error('Failed to save to local storage', { key, error });
     }
   };
 
@@ -64,7 +64,7 @@ export function createStorageManager<T>({
     try {
       localStorage.removeItem(key);
     } catch (error) {
-      console.error(`Failed to clear ${key} from local storage:`, error);
+      console.error('Failed to clear local storage key', { key, error });
     }
   };
 
@@ -89,7 +89,7 @@ export function createCompressedStorageManager(key: string): StorageManager<stri
         const decompressed = LZString.decompressFromUTF16(data);
         return decompressed !== null ? decompressed : data;
       } catch (error) {
-        console.error(`Failed to retrieve ${key} from local storage:`, error);
+        console.error('Failed to retrieve from local storage', { key, error });
         return null;
       }
     },
@@ -98,14 +98,14 @@ export function createCompressedStorageManager(key: string): StorageManager<stri
         const compressed = LZString.compressToUTF16(value);
         localStorage.setItem(key, compressed);
       } catch (error) {
-        console.error(`Failed to save ${key} to local storage:`, error);
+        console.error('Failed to save to local storage', { key, error });
       }
     },
     clear: (): void => {
       try {
         localStorage.removeItem(key);
       } catch (error) {
-        console.error(`Failed to clear ${key} from local storage:`, error);
+        console.error('Failed to clear local storage key', { key, error });
       }
     },
     has: (): boolean => {

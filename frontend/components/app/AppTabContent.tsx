@@ -136,6 +136,14 @@ export const AppTabContent: React.FC<AppTabContentProps> = ({
             now={now}
           />
         )}
+        {activeTab === Tab.MEALS && (
+          <section className="rounded-xl border border-slate-700/60 bg-black/50 px-4 py-6 text-slate-200">
+            <h2 className="text-base sm:text-lg font-semibold">Meals</h2>
+            <p className="mt-2 text-sm text-slate-400">
+              Meals tab is enabled but not implemented yet.
+            </p>
+          </section>
+        )}
         {activeTab === Tab.MUSCLE_ANALYSIS && (
           <MuscleAnalysis
             data={filteredData}
